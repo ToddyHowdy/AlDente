@@ -1,10 +1,10 @@
 # Contributing
 
-The main thing I want to focus on right now is getting the base game rendering properly and making it playable through a single window. The fancy graphics stuff can come later. If you have an idea for a fairly large change, open an issue first. The license still needs to be sorted out before patches can be accepted for redistribution.
+The main thing I want to focus on right now is getting the base game rendering properly and making it playable through a single window. The fancy graphics stuff can come later. If you have an idea for a fairly large change, open an issue first. See [LICENSE](LICENSE) for the license.
 
 ## Testing
 
-The full build is covered in the [installation guide](docs/installation.md). If you only want to test the non-rendering code, you don't need the game or Vulkan. You do need a C++20 compiler and CMake.
+The full build is covered in the [installation guide](docs/installation.md). If you only want to test the non-rendering code, you don't need the game or Vulkan. You do need a C++20 compiler, CMake and Python with Tk for the launcher tests.
 
 ```sh
 python -m venv .venv
@@ -15,7 +15,7 @@ ctest --test-dir build-headless --output-on-failure
 .venv/bin/python tests/run_python_tests.py build-headless/aldente-inspect
 ```
 
-CI is set up to build the native viewer and shaders on Linux and run the C++ and Python tests using synthetic data. It can't build the bridge without the game's assemblies or test the actual game. Build the bridge locally and test with both windows visible before trying F4/F5.
+The [Linux workflow](.github/workflows/linux.yml) builds the native viewer and shaders and runs the C++ and Python tests using synthetic data. It can't build the bridge without the game's assemblies or test the actual game. Build the bridge locally and test with both windows visible before trying F4/F5.
 
 ## A few things to keep in mind
 
