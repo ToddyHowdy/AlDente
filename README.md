@@ -4,6 +4,23 @@ Al Dente is a native Vulkan renderer for Garfield Kart - Furious Racing. The ide
 
 For now this is a Linux project and is still very early in development (0.0.5). Windows support is something I would like to look at later. You still need the original game running and I would stick to offline races when testing this.
 
+## Development progress
+
+**Road to 0.1.0**
+
+`██████████░░░░░░░░░░` 0.0.5 / 0.1.0
+
+- [x] Native Vulkan renderer
+- [x] Textures, materials and lighting
+- [x] Live game synchronization
+- [x] AI racers and dynamic objects
+- [x] Automatic track loading and asset caching
+- [ ] Independent input
+- [ ] Main menu and HUD
+- [ ] Complete Unity rendering replacement
+- [ ] Visual parity
+- [ ] Fully playable release
+
 ## What works so far
 
 - Track geometry, textures, terrain, water and lighting.
