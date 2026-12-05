@@ -229,10 +229,18 @@ class Launcher:
         game = self.selected_game()
         self.start('session', launch_arguments(game, self.vsync.get(), self.mips.get(), self.skins.get()))
         if start_game and self.child is not None:
-            try:
-                subprocess.Popen(steam_command(game), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            except (OSError, ValueError) as exc:
-                self.append(f'Steam launch failed: {exc}; start the game manually.')
+            # The URI handler can exit after the renderer starts. Wait off the Tk thread.
+            threading.Thread(target=self.launch_steam, args=(game, self.child), daemon=True).start()
+
+    def launch_steam(self, game, session_child):
+        try:
+            result = subprocess.run(steam_command(game), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            if result.returncode == 0:
+                return
+            reason = f'Steam launcher exited with status {result.returncode}'
+        except (OSError, ValueError) as exc:
+            reason = str(exc)
+        self.events.put(('steam_failure', (session_child, f'Steam launch failed: {reason}. Start the game manually.')))
 
     def cancel(self):
         self.after_prepare = None
@@ -266,6 +274,11 @@ class Launcher:
                         self.summary.set(f"{result['ready']} / {result['bundles']} bundles prepared · {result['meshes']:,} meshes · {result['bytes']/1048576:.0f} MiB on disk" + (f" · {result['failed_meshes']} mesh failures (fallback)" if result['failed_meshes'] else ''))
                     except (ValueError, KeyError, TypeError):
                         pass
+            elif kind == 'steam_failure':
+                session_child, message = value
+                if session_child is self.child:
+                    self.append(message)
+                    self.state.set('Start Garfield Kart manually')
             else:
                 job = self.job
                 self.child = self.job = None

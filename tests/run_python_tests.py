@@ -6,7 +6,7 @@ import subprocess
 import sys
 
 TESTS = Path(__file__).resolve().parent
-PURE = ('recovery', 'object_ranges', 'session', 'asset_database', 'clean_exports')
+PURE = ('recovery', 'object_ranges', 'session', 'asset_database', 'clean_exports', 'launcher')
 NATIVE = ('materials', 'terrain', 'water', 'lighting')
 
 
